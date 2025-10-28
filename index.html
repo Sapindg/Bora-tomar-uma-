@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ndjckxj</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap'); /* Fonte Assustadora (Exemplo: Creepster) */
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+  }
+
+  #personagem {
+    position: absolute;
+    width: 120px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  #fala {
+    position: absolute;
+    background: #f9f4;
+    border: 2px solid #000;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    display: none;
+  }
+
+  /* Novo estilo para a mensagem assustadora */
+  #mensagem-assustadora {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: red; /* Fonte Vermelha */
+    font-size: 4em; /* Tamanho da fonte grande */
+    font-family: 'Creepster', cursive; /* Fonte Assustadora */
+    text-align: center;
+    text-shadow: 0 0 10px red; /* Efeito de brilho */
+    display: none; /* Inicia escondido */
+    z-index: 100; /* Garante que fique acima de outros elementos */
+  }
+
+  #video-bjj {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Inicia escondido */
+    z-index: 200;
+    background: black;
+  }
+</style>
+</head>
+<body>
+
+<img id="personagem" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX_Pz0edMwraNY05u8lbjKA2MFey8WLfbyxw&usqp=CAU" alt="Personagem">
+<div id="fala">sybau</div>
+
+<div id="mensagem-assustadora"></div>
+
+<video id="video-bjj" src="bjj.mp4" muted controls></video>
+
+<script>
+  const personagem = document.getElementById('personagem');
+  const fala = document.getElementById('fala');
+  const mensagemAssustadora = document.getElementById('mensagem-assustadora');
+  const videoBJJ = document.getElementById('video-bjj');
+
+  let posX = 0;
+  let direcao = 1;
+  const velocidade = 2;
+  let contagemCliques = 0;
+  let contagemRegressiva = 10;
+  let intervaloContagem = null;
+
+  // Posição inicial
+  personagem.style.top = "50%";
+  personagem.style.left = posX + "px";
+
+  // Movimento lateral
+  function mover() {
+    const larguraTela = window.innerWidth;
+    const larguraImg = personagem.offsetWidth;
+
+    posX += direcao * velocidade;
+    if (posX + larguraImg >= larguraTela || posX <= 0) {
+      direcao *= -1;
+      personagem.style.transform = `scaleX(${direcao})`;
+    }
+
+    personagem.style.left = posX + "px";
+    if (personagem.style.display !== 'none') {
+        requestAnimationFrame(mover);
+    }
+  }
+  mover();
+
+  // Função para iniciar a contagem regressiva
+  function iniciarContagemRegressiva() {
+    // Esconde o personagem e mostra a mensagem
+    personagem.style.display = 'none';
+    fala.style.display = 'none'; // Garante que a fala suma
+    mensagemAssustadora.style.display = 'block';
+
+    // Função que atualiza o texto da contagem
+    function atualizarContagem() {
+      mensagemAssustadora.innerHTML = `Se esconda em ${contagemRegressiva} segundos.`;
+      
+      if (contagemRegressiva <= 0) {
+        clearInterval(intervaloContagem);
+        tocarVideo();
+      } else {
+        contagemRegressiva--;
+      }
+    }
+
+    // Chama a função imediatamente e depois a cada segundo
+    atualizarContagem();
+    intervaloContagem = setInterval(atualizarContagem, 1000);
+  }
+
+  // Função para tocar o vídeo
+  function tocarVideo() {
+    mensagemAssustadora.style.display = 'none';
+    videoBJJ.style.display = 'block';
+    // Remove o atributo 'muted' e toca o vídeo
+    videoBJJ.removeAttribute('muted'); 
+    videoBJJ.play();
+  }
+
+
+  // Evento de clique no personagem
+  personagem.addEventListener('click', (e) => {
+    // 1. Lógica original do balão de fala (mantida)
+    fala.style.display = 'block';
+    fala.style.left = (e.clientX + 30) + 'px';
+    fala.style.top = (e.clientY - 30) + 'px';
+    fala.textContent = "*jerking on u*";
+
+    setTimeout(() => {
+      fala.style.display = 'none';
+    }, 1500);
+
+    // 2. Lógica para contagem de cliques
+    contagemCliques++;
+
+    if (contagemCliques === 5) {
+      // 3. Após o 5º clique:
+      iniciarContagemRegressiva();
+    }
+  });
+</script>
+
+</body>
+</html>
